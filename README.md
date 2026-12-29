@@ -2,6 +2,8 @@
 
 Use RockList events to run your own Streamer.bot actions. For example, switch on a camera when a solo starts, restore the previous scene when it ends, or change lighting when a VIP request arrives.
 
+> **Stream Deck upgrades** - Keep your current import until Settings → Stream Deck on the RockList website offers v2. Older playlist feeds support triggers but lack the connection ID required for key graphics and presses. The gameplay and playlist triggers can be used independently.
+
 One import for **Streamer.bot 1.0.7+ on Windows**. Gameplay and Playlist work independently. Stream Deck keys share Playlist. You can pair either client later without another import.
 
 ## Installation
