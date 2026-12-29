@@ -2,22 +2,26 @@
 
 Use RockList events to run your own Streamer.bot actions. For example, switch on a camera when a solo starts, restore the previous scene when it ends, or change lighting when a VIP request arrives.
 
-**Preview for Streamer.bot 1.0.7 or later on Windows.** The playlist connection uses RockList's existing live updates. Gameplay requires a RockList Desktop build with **Settings → Streamer.bot**. That Desktop feature is still in development. The import has automated checks and still needs live Windows testing.
+One import for **Streamer.bot 1.0.7+ on Windows**. Gameplay and Playlist work independently. Stream Deck keys share Playlist. You can pair either client later without another import.
 
 ## Installation
 
-1. [Download RockList.sb](https://github.com/Jamesllllllllll/RockList.StreamerBot/raw/refs/heads/develop/RockList.sb). You can also open [the import as text](RockList.sb) and copy its contents.
-2. Click **Import** in the Streamer.bot toolbar. Drag the file into **Import String** or paste the code. Review the two actions, two WebSocket clients and action queue, then select **Import**.
-3. Under **Servers/Clients → Custom WebSocket Clients**, edit the client for each source you want. Replace its placeholder endpoint with your private URL, enable **Auto Connect on Startup** if desired, and save. Right-click the client and select **Connect**. Leave unused clients disconnected.
-4. Create your own action. In its **Triggers** pane, choose **Add → Custom → RockList** and select an event. If the category hasn't appeared, restart Streamer.bot so the imported actions can precompile.
+1. Choose **Copy import** in RockList Desktop or on the RockList website. You can also [download RockList.sb](RockList.sb).
+2. In Streamer.bot, open **Import**. Paste into **Import String** or drag the file there. Review the nine actions, two WebSocket clients, two queues and disabled timer. If you're upgrading, follow [Updates](#updates) before confirming.
+3. Under **Servers/Clients → Custom WebSocket Clients**, edit the client you want. Replace its placeholder endpoint with your private URL, enable **Auto Connect on Startup** and **Reconnect on Disconnect**, then save. Right-click the client and select **Connect**. Leave unused clients disconnected.
+4. Create your own action. In **Triggers**, choose **Add → Custom → RockList** and select an event. Restart Streamer.bot if the category hasn't appeared.
 
 ### RockList Playlist
 
-On the RockList website, open **Settings → Stream Deck → Manage connection** and copy the WebSocket URL for live updates. If **Streamer.bot playlist automations** is available, you can also use **Copy private playlist URL** there. Paste it into the **RockList Playlist** client. This works without a Stream Deck, OBS, or RockList Desktop.
+On the RockList website, open **Settings → Stream Deck → Copy private playlist URL**. Paste it into **RockList Playlist**. This works without a Stream Deck, OBS or Desktop.
+
+To add keys, connect the Streamer.bot Stream Deck plugin and drag key previews from RockList onto your deck. Each key carries a private action URL. Keep the files and your configured profile private. Key graphics use the connection ID in the playlist feed. Use the website version that offers the 2.0 import before upgrading a deck.
+
+The **RockList live connection** timer is optional. Leave it off for offline use. To follow the first OBS output, turn off **Reconnect on Disconnect** on Playlist, leave **Auto Connect on Startup** on and enable the timer under **Services → Timers**. Connect once after changing the client order so the timer knows the correct index.
 
 ### RockList Gameplay
 
-On the PC running Rocksmith, open **RockList Desktop → Settings → Streamer.bot** and switch it on. Choose **This computer** or **Another computer on my private network**. Click **Copy private gameplay URL** and paste it into the **RockList Gameplay** client on the PC running Streamer.bot.
+On the PC running Rocksmith, open **RockList Desktop → Streamer.bot** and switch it on. Choose **This computer** or **Another computer on my private network**. Click **Copy private gameplay URL** and paste it into the **RockList Gameplay** client on the PC running Streamer.bot.
 
 For two PCs, use a trusted private network. The local connection uses plain WebSocket on TCP port 19276. Keep the URL off stream and never forward this port to the internet. Changing connection modes or turning the feature off invalidates the old URL.
 
@@ -50,7 +54,12 @@ Use arguments such as `%rlSongTitle%` in triggered actions. Each client also mai
 
 ## Updates
 
-Keep your automations in your own actions. The two actions in **RockList Automations** belong to the extension. Back up your Streamer.bot settings before re-importing. Review overwrite choices and preserve configured WebSocket clients or paste your private URLs again. Never share a configured export.
+Back up Streamer.bot first. Never share a configured export.
+
+- **Already using 2.0?** Pair the other client whenever you need it. No second import.
+- **RockList Automations 0.1** — In the import preview, right-click each paired WebSocket client and clear **Include in Import** to keep its URL. Leave new clients included. If a URL was replaced, paste it again.
+- **RockList live updates 1.x** — Keep your existing website connection and keys, including the original **RockList - All Requests ON/OFF** action. Disable the old timer, disconnect **RockList live updates** and turn off its auto-connect and reconnect. Pair **RockList Playlist** with that same website connection. If you have both imports, keep your paired **RockList Gameplay** client. Use only one playlist feed.
+- Choose **Overwrite** for matching RockList actions and the timer. Local edits to those actions are replaced. Keep your own automations in separate actions. Reconnect both paired clients after the import.
 
 ## Development
 

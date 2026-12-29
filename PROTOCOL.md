@@ -36,4 +36,4 @@ The live feed sends full snapshots. The receiver compares consecutive snapshots 
 }
 ```
 
-An item includes `id` (string), `status` (queued or current), `songTitle`, `songArtist`, `requestedByDisplayName`, `requestKind` (regular or vip) and `isBumped` (boolean). The receiver sends no playlist commands.
+An item includes `id` (string), `status` (queued or current), `songTitle`, `songArtist`, `requestedByDisplayName`, `requestKind` (regular or vip) and `isBumped` (boolean). The receiver sends no playlist commands. Stream Deck uses the optional stable UUID `connectionId` and `keyStates` map for button graphics. Rotating a private URL changes the access token but preserves the button UUID. The snapshot contains no action URLs. Keys send their own HTTPS requests only on a press. Earlier snapshots without a connection ID still drive playlist triggers.
