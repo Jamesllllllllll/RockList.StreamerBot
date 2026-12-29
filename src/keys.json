@@ -1,0 +1,72 @@
+{
+  "labels": {
+    "requests": "Requests",
+    "next": "Next",
+    "mark-played": "Mark played",
+    "start": "Play now",
+    "random": "Pick random",
+    "undo": "Undo",
+    "return-to-queue": "Return to queue",
+    "next-vip": "Next VIP",
+    "regular-requests": "Regular",
+    "vip-requests": "VIPs",
+    "bumps": "Bumps",
+    "youtube-requests": "YouTube",
+    "spotify-requests": "Spotify",
+    "other-link-requests": "Other links",
+    "current-chart": "⤓ Current",
+    "next-chart": "⤓ Next",
+    "web-requests": "Website"
+  },
+  "colors": {
+    "_idle": {
+      "top": "#2d3034",
+      "bottom": "#1b1d20",
+      "border": "#44474c",
+      "caption": "#b7bcc3",
+      "label": "#b7bcc3"
+    },
+    "_on": {
+      "top": "#1e3931",
+      "bottom": "#12181f",
+      "border": "#3e8565",
+      "caption": "#7eefb0",
+      "label": "#f5f5f5"
+    },
+    "_off": {
+      "top": "#3b262b",
+      "bottom": "#12181f",
+      "border": "#9f5157",
+      "caption": "#ff9ea0",
+      "label": "#f5f5f5"
+    },
+    "_ready": {
+      "top": "#1c5e98",
+      "bottom": "#12365a",
+      "border": "#6ec0ff",
+      "caption": "#f5f7fa",
+      "label": "#f5f5f5"
+    },
+    "mark-played": {
+      "top": "#80391f",
+      "bottom": "#783014",
+      "border": "#fdba74",
+      "caption": "#f5f7fa",
+      "label": "#f5f5f5"
+    },
+    "start": {
+      "top": "#0a674c",
+      "bottom": "#0b3d31",
+      "border": "#34d399",
+      "caption": "#f5f7fa",
+      "label": "#f5f5f5"
+    },
+    "next-vip": {
+      "top": "#663399",
+      "bottom": "#3a1d5b",
+      "border": "#b489ff",
+      "caption": "#f5f7fa",
+      "label": "#f5f5f5"
+    }
+  }
+}
